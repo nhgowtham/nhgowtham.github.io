@@ -35,7 +35,7 @@ REDIRECTS = {
     "research/biomechanics/": "research/#mech",
     "research/additive-manufacturing/": "research/#am",
     "research/genai-for-psp/": "research/#genai",
-    "research/other-areas/": "research/",
+    "research/other-areas/": "research/#other",
 }
 
 AREA_LABELS = {

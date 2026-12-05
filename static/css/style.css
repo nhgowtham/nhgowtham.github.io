@@ -485,3 +485,17 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 @media (min-width: 52.01rem) {
   .area-head, .cv-block > h2 { position: sticky; top: 1.5rem; align-self: start; }
 }
+
+/* Research figures (graphical abstracts) */
+.area-figures { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
+.area-figures.many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.area-figure { margin: 0; }
+.area-figure a { display: block; }
+.area-figure img {
+  display: block; width: 100%; height: auto;
+  background: #fff; padding: .6rem;               /* keeps white-background figures clean in dark mode */
+  border: 1px solid var(--rule); border-radius: 6px;
+}
+.area-figure a:hover img { border-color: var(--ink-soft); }
+.area-figure figcaption { margin-top: .5rem; font-size: .85rem; line-height: 1.45; color: var(--muted); max-width: var(--measure); }
+@media (max-width: 40rem) { .area-figures.many { grid-template-columns: 1fr; } }

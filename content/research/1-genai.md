@@ -2,6 +2,15 @@
 key: genai
 title: Generative models for process–structure–property
 lede: Learning how processing shapes microstructure and texture, and sampling new ones on demand.
+figures:
+  - src: texflow.png
+    caption: "TexFlow: a conditional normalizing flow that learns crystallographic texture directly on the rotation manifold SO(3) (Gowtham et al., 2026)."
+  - src: ccdm_GA.png
+    caption: Continuous conditional diffusion model generating steel microstructures across a continuous range of Mn content (Ramgopal et al., 2026).
+  - src: gan.jpg
+    caption: StyleGAN2-ADA for titanium alloy microstructures from limited data, checked with statistical, morphometric and dimensionality-reduction metrics (Gowtham et al., 2023).
+  - src: vae.jpg
+    caption: Variational autoencoder fingerprints of titanium microstructures, used to predict microstructural features (White et al., 2024).
 ---
 Microstructures are random, so the right object to learn is a *distribution*
 of microstructures conditioned on how the material was made. I build

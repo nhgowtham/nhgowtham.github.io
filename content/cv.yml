@@ -1,11 +1,13 @@
-# CHECK: years marked "TODO" were not on the old site; please confirm.
+# Newest first.
 positions:
-  - { period: 2024 – present, title: Postdoctoral researcher, org: "Materials Science and Engineering, TU Delft", detail: "MMC group, with Dr. Sid Kumar" }
-  - { period: 2017 – 2018, title: Lecturer, org: "Metallurgical and Materials Engineering, NIT Tadepalligudem" }
+  - { period: Nov 2024 – present, title: Postdoctoral researcher, org: "Materials Science and Engineering, TU Delft", detail: "Machine-learning-driven microstructure modelling, with Dr. Sid Kumar" }
+  - { period: Nov 2023 – Sep 2024, title: Postdoctoral research associate, org: "Henry Royce Institute, University of Manchester", detail: "Standardisation of industrial residual stress characterisation, with Dr. Matthew Roy and Prof. Philip Withers" }
+  - { period: Jul 2017 – May 2018, title: Lecturer, org: "Metallurgical and Materials Engineering, NIT Tadepalligudem" }
 
 education:
-  - { period: 2018 – 2024, title: "Ph.D., Materials Science", org: "Materials Research Centre, Indian Institute of Science, Bengaluru" }   # TODO confirm years
-  - { period: 2008 – 2012, title: "B.Tech., Metallurgical and Materials Engineering", org: "National Institute of Technology, Tiruchirappalli" }  # TODO confirm years and degree name
+  - { period: Aug 2018 – Oct 2023, title: "Ph.D., Materials Research Centre", org: "Indian Institute of Science, Bengaluru", detail: "Machine learning and deep learning for biomechanics, additive manufacturing and microstructure fingerprinting. Advisor: Prof. Bikramjit Basu" }
+  - { period: Aug 2015 – Jun 2017, title: "M.Tech., Metallurgical and Materials Engineering", org: "Indian Institute of Technology Kharagpur", detail: "Density functional theory study of Sr- and Mg-doped lanthanum gallate. Advisor: Prof. Kaushik Biswas" }
+  - { period: Aug 2008 – Jun 2012, title: "B.Tech., Metallurgical and Materials Engineering", org: "National Institute of Technology, Tiruchirappalli", detail: "Fabrication and characterisation of co-extruded Mg–Al alloys" }
 
 awards:
   - { year: "2026", title: Best poster award (twice), org: "Materials Technology Day and Annual DCSE Conference, TU Delft" }

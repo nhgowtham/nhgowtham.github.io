@@ -2,6 +2,9 @@
 key: am
 title: Additive manufacturing
 lede: Data-driven process maps for metal 3D printing.
+figures:
+  - src: ml_am.jpg
+    caption: Melt-pool geometry prediction for directed energy deposition of SS316L with linear regression, Gaussian process regression and gradient boosting (Gowtham et al., 2025).
 ---
 In directed energy deposition (DED), laser power, scan speed and feed rate
 decide the width, depth and height of the melt pool. Using experimental

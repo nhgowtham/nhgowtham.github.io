@@ -33,10 +33,11 @@
 - id: J9
   type: journal
   year: 2026
-  status: Accepted
   authors: Robin C. Laurence, Ranggi Sahmura Ramadhan, Sandra Cabeza, Arnold Paecklar, Thilo Pirling, Philipp Mayr, Ricardo Fernandez, Alec E. Davis, N. H. Gowtham, Zhe Cai, Philip J. Withers, Matthew J. Roy
-  title: Assessing the limits of the residual stress determination by diffraction in aluminium castings
+  title: "Assessing the limits of residual stress determination by diffraction in aluminium castings: a case study"
   venue: International Journal of Metalcasting
+  details: online first
+  doi: 10.1007/s40962-026-02218-5
   areas: [other]
 
 - id: J8

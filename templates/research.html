@@ -22,6 +22,16 @@
   </div>
   <div class="area-body">
     <div class="prose">{{ r.body }}</div>
+    {% if r.figures %}
+    <div class="area-figures{% if r.figures | length > 1 %} many{% endif %}">
+      {% for f in r.figures %}
+      <figure class="area-figure">
+        <a href="{{ root }}static/img/research/{{ f.src }}"><img src="{{ root }}static/img/research/{{ f.src }}" alt="{{ f.caption }}" loading="lazy"></a>
+        {% if f.caption %}<figcaption>{{ f.caption }}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+    {% endif %}
     {% if r.pubs %}
     <div class="area-pubs">
       <h3>Related papers</h3>
