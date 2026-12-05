@@ -1,0 +1,76 @@
+{% macro nn(direction) %}
+{# A small fully connected network glyph; direction is "fwd" (points right) or "inv" (points left). #}
+{% set layers = [[14, 26, 38, 50, 62], [20, 32, 44, 56], [26, 38, 50]] if direction == 'fwd' else [[26, 38, 50], [20, 32, 44, 56], [14, 26, 38, 50, 62]] %}
+<svg class="nn nn-{{ direction }}" viewBox="0 0 96 76" aria-hidden="true">
+  <path class="nn-body" d="{% if direction == 'fwd' %}M16 10 L80 22 L80 54 L16 66 Z{% else %}M16 22 L80 10 L80 66 L16 54 Z{% endif %}"/>
+  {% for i in range(2) %}{% for a in layers[i] %}{% for b in layers[i + 1] %}
+  <line x1="{{ 16 + i * 32 }}" y1="{{ a }}" x2="{{ 48 + i * 32 }}" y2="{{ b }}"/>
+  {% endfor %}{% endfor %}{% endfor %}
+  {% for i in range(3) %}{% for y in layers[i] %}<circle cx="{{ 16 + i * 32 }}" cy="{{ y }}" r="3.4"/>{% endfor %}{% endfor %}
+</svg>
+{% endmacro %}
+
+{% macro link_arrows() %}
+<div class="ms-link" aria-hidden="true">
+  <div class="ms-arrow ms-arrow-inv">{{ nn('inv') }}<span>inverse</span></div>
+  <div class="ms-arrow ms-arrow-fwd">{{ nn('fwd') }}<span>forward</span></div>
+</div>
+{% endmacro %}
+
+{% macro multiscale() %}
+<figure class="multiscale" id="multiscale">
+  <div class="ms-grid">
+    <div class="ms-panel ms-macro">
+      <h3>Macroscale<span>metal processing</span></h3>
+      <svg viewBox="0 0 200 180" role="img" aria-label="Rolling: a metal strip passing between two rotating rolls">
+        <rect class="mill-housing" x="10" y="58" width="36" height="64" rx="2"/>
+        <rect class="strip" x="10" y="84" width="182" height="12"/>
+        <g class="roll roll-top"><circle cx="92" cy="46" r="40"/><circle class="axle" cx="92" cy="46" r="5"/>
+          <path class="spin" d="M92 18 A28 28 0 1 1 66 56" /><path class="spin-head" d="M64 48 l2 9 8 -5"/></g>
+        <g class="roll roll-bot"><circle cx="92" cy="134" r="40"/><circle class="axle" cx="92" cy="134" r="5"/>
+          <path class="spin" d="M92 162 A28 28 0 1 1 118 124" /><path class="spin-head" d="M120 132 l-2 -9 -8 5"/></g>
+        <path class="flow" d="M118 90 h40"/><path class="flow-head" d="M152 86 l7 4 -7 4"/>
+        <rect class="marker" x="170" y="84" width="12" height="12"/>
+      </svg>
+    </div>
+    {{ link_arrows() }}
+    <div class="ms-panel ms-meso">
+      <h3>Mesoscale<span>grain structure</span></h3>
+      <canvas aria-label="A cube of polycrystalline metal; grains coloured by crystal orientation. Hover a grain to look at its crystal lattice." role="img"></canvas>
+    </div>
+    {{ link_arrows() }}
+    <div class="ms-panel ms-micro">
+      <h3>Microscale<span>crystal lattice</span></h3>
+      <canvas aria-label="Two crystal lattices meeting at a grain boundary" role="img"></canvas>
+    </div>
+  </div>
+  <figcaption>
+    <p>Processing sets the grain structure, and every grain is a crystal lattice. I build models that link these scales in both directions: <em>forward</em>, to predict what a process produces, and <em>inverse</em>, to find the process that gives a target structure. Hover a grain on the cube to look inside it.</p>
+    <p class="ms-readout readout" aria-live="polite"></p>
+    <button type="button" class="btn" data-action="resample">New cube</button>
+  </figcaption>
+</figure>
+{% endmacro %}
+
+{% macro threeviews() %}
+<figure class="threeviews" id="threeviews">
+  <div class="tv-grid">
+    <div class="tv-panel" data-view="spatial">
+      <canvas aria-label="Grain map of a 2D polycrystal" role="img"></canvas>
+      <h3>Spatial<span>grain map</span></h3>
+    </div>
+    <div class="tv-panel" data-view="texture">
+      <canvas aria-label="The same grains as unit cells rotated to their crystal orientations" role="img"></canvas>
+      <h3>Texture<span>orientation of each grain, drag to turn</span></h3>
+    </div>
+    <div class="tv-panel" data-view="graph">
+      <canvas aria-label="The same grains as a graph: nodes are grains, edges join neighbours" role="img"></canvas>
+      <h3>Graph<span>grains as nodes, shared boundaries as edges</span></h3>
+    </div>
+  </div>
+  <figcaption>
+    <p class="tv-readout readout" aria-live="polite"></p>
+    <button type="button" class="btn" data-action="resample">New microstructure</button>
+  </figcaption>
+</figure>
+{% endmacro %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head-band">
+<canvas class="page-art" data-art="lattice" aria-hidden="true"></canvas>
+<div class="wrap page-head">
+  <h1>Teaching</h1>
+  <p class="lede">Lectures, guest lectures and lab courses in materials science and machine learning.</p>
+</div>
+</header>
+{% for inst in teaching %}
+<section class="wrap teach" aria-labelledby="t{{ loop.index }}">
+  <div class="area-head">
+    <h2 id="t{{ loop.index }}">{{ inst.institution }}</h2>
+    <p class="area-lede">{{ inst.place }}{% if inst.note %}. {{ inst.note }}{% endif %}</p>
+  </div>
+  <table class="courses">
+    <thead><tr><th scope="col">Course</th><th scope="col">Role</th><th scope="col">Period</th></tr></thead>
+    <tbody>
+      {% for c in inst.courses %}
+      <tr><td>{{ c.name }}</td><td>{{ c.role }}</td><td>{{ c.period }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endfor %}
+{% endblock %}

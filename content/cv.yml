@@ -1,0 +1,15 @@
+# CHECK: years marked "TODO" were not on the old site; please confirm.
+positions:
+  - { period: 2024 – present, title: Postdoctoral researcher, org: "Materials Science and Engineering, TU Delft", detail: "MMC group, with Dr. Sid Kumar" }
+  - { period: 2017 – 2018, title: Lecturer, org: "Metallurgical and Materials Engineering, NIT Tadepalligudem" }
+
+education:
+  - { period: 2018 – 2024, title: "Ph.D., Materials Science", org: "Materials Research Centre, Indian Institute of Science, Bengaluru" }   # TODO confirm years
+  - { period: 2008 – 2012, title: "B.Tech., Metallurgical and Materials Engineering", org: "National Institute of Technology, Tiruchirappalli" }  # TODO confirm years and degree name
+
+awards:
+  - { year: "2026", title: Best poster award (twice), org: "Materials Technology Day and Annual DCSE Conference, TU Delft" }
+  - { year: "2025", title: Sudborough Medal for the best thesis, org: "Materials Research Centre, IISc" }
+  - { year: "2024", title: Best poster award, org: "Ceramics for Frontier Sectors, IIT Roorkee" }
+  - { year: "2018 – 2023", title: MHRD doctoral fellowship, org: "Ministry of Human Resource Development, India" }
+  - { year: "2008", title: Steel scholarship, org: "Ministry of Steel, India (B.Tech. at NIT Trichy)" }

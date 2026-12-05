@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head-band">
+<canvas class="page-art" data-art="graph" aria-hidden="true"></canvas>
+<div class="wrap page-head">
+  <h1>Contributions</h1>
+  <p class="lede">Conference talks, invited seminars and posters: {{ talks.oral | length }} talks ({{ talks.oral | selectattr("invited") | list | length }} invited) and {{ talks.poster | length }} posters.</p>
+</div>
+</header>
+<div class="wrap two-col">
+  <section aria-labelledby="oral-h">
+    <h2 id="oral-h">Oral presentations</h2>
+    <ol class="dated">
+      {% for t in talks.oral %}
+      <li><time>{{ t.date | month }}</time><span><strong>{{ t.venue }}</strong><br>{{ t.place }}{% if t.invited %}<span class="tag">Invited</span>{% endif %}</span></li>
+      {% endfor %}
+    </ol>
+  </section>
+  <section aria-labelledby="poster-h">
+    <h2 id="poster-h">Poster presentations</h2>
+    <ol class="dated">
+      {% for t in talks.poster %}
+      <li><time>{{ t.date | month }}</time><span><strong>{{ t.venue }}</strong><br>{{ t.place }}{% if t.note %}<span class="tag">{{ t.note }}</span>{% endif %}</span></li>
+      {% endfor %}
+    </ol>
+  </section>
+</div>
+{% endblock %}

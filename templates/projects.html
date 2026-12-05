@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head-band">
+<canvas class="page-art" data-art="grains" aria-hidden="true"></canvas>
+<div class="wrap page-head">
+  <h1>Projects</h1>
+  <p class="lede">What I have worked on, newest first. Papers and code are linked where available.</p>
+</div>
+</header>
+
+<section class="wrap project-list" aria-label="Projects">
+  {% for p in projects.projects %}
+  <article class="project">
+    <p class="project-when">{{ p.period }}{% if p.status == 'ongoing' %}<span class="tag tag-live">Ongoing</span>{% endif %}</p>
+    <div>
+      <h2>{{ p.title }}</h2>
+      <p class="project-where">{{ p.where }}</p>
+      <p>{{ p.summary }}</p>
+      {% if p.tags %}<ul class="tags">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+      {% if p.links %}<p class="pub-links">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+{% if projects.grants %}
+<section class="wrap cv-block" aria-labelledby="grants-h">
+  <h2 id="grants-h">Research grants</h2>
+  <ol class="dated wide">
+    {% for g in projects.grants %}
+    <li><time>{{ g.period }}</time><span><strong>{{ g.title }}</strong><br>{{ g.funder }}{% if g.role %}, {{ g.role }}{% endif %}{% if g.amount %} ({{ g.amount }}){% endif %}</span></li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+{% endblock %}

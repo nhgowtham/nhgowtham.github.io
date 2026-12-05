@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% from "_macros.html" import citation %}
+{% from "_figures.html" import multiscale, threeviews %}
+{% block main %}
+<section class="hero" aria-label="Introduction">
+  <div class="hero-stage" aria-hidden="true">
+    <canvas data-scene="atoms"></canvas>
+    <canvas data-scene="grains"></canvas>
+    <canvas data-scene="texture"></canvas>
+    <canvas data-scene="graph"></canvas>
+  </div>
+  <div class="wrap hero-inner">
+    <h1 class="name">{{ site.name }}</h1>
+    <p class="role">{{ site.role }} in {{ site.affiliation }}. I build generative models of metallic microstructures and crystallographic texture.</p>
+    <ul class="hero-links">
+      <li><a class="btn btn-solid" href="mailto:{{ site.email[0] }}">Email me</a></li>
+      <li><a class="btn" href="{{ root }}publications/">Publications</a></li>
+      {% if site.cv_pdf %}<li><a class="btn" href="{{ root }}{{ site.cv_pdf }}">CV (PDF)</a></li>{% endif %}
+    </ul>
+  </div>
+  <div class="wrap hero-controls">
+    <div class="scene-tabs" role="tablist" aria-label="Background">
+      <button type="button" role="tab" class="scene-tab" data-scene="atoms" data-note="Atoms in a two-dimensional polycrystal. Move your pointer across it to indent the lattice; highlighted bonds are strained.">Atoms</button>
+      <button type="button" role="tab" class="scene-tab" data-scene="grains" data-note="An EBSD-style orientation map. Move your pointer to scan it and reveal each grain's crystal orientation.">Grains</button>
+      <button type="button" role="tab" class="scene-tab" data-scene="texture" data-note="Each cube is one grain's crystal orientation. Move your pointer to line them up, as deformation does; aligned cubes turn red, the 001 colour.">Texture</button>
+      <button type="button" role="tab" class="scene-tab" data-scene="graph" data-note="Grains as a graph: nodes are grains, edges join neighbours. Push the network with your pointer; highlighted edges are stretched.">Graph</button>
+      <button type="button" class="scene-pause" aria-pressed="false" aria-label="Pause slideshow">
+        <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx=".6"/><rect x="9.4" y="3" width="2.6" height="10" rx=".6"/></svg>
+        <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg>
+      </button>
+    </div>
+    <p class="hero-note" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="wrap band" aria-labelledby="ms-h">
+  <div class="band-head">
+    <h2 id="ms-h">Across scales</h2>
+    <p>From the rolling mill to the atom.</p>
+  </div>
+  {{ multiscale() }}
+</section>
+
+<div class="wrap home-grid">
+  <section class="about prose" aria-labelledby="about-h">
+    <h2 id="about-h">About</h2>
+    {{ site.about | md }}
+    <ul class="contact">
+      {% for e in site.email %}<li><a href="mailto:{{ e }}">{{ e }}</a></li>{% endfor %}
+    </ul>
+    <ul class="plain-links">
+      {% for l in site.links %}<li><a href="{{ l.url }}" rel="me">{{ l.label }}</a></li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="news" aria-labelledby="news-h">
+    <div class="section-head plain">
+      <h2 id="news-h">News</h2>
+      <a href="{{ root }}news/">All news and events</a>
+    </div>
+    <ol class="dated">
+      {% for n in news %}
+      <li><time datetime="{{ n.date_obj.isoformat() }}">{{ n.date_obj | day }}</time><span>{{ n.text | mdi }}</span></li>
+      {% endfor %}
+    </ol>
+  </section>
+</div>
+
+<section class="wrap band" aria-labelledby="tv-h">
+  <div class="band-head">
+    <h2 id="tv-h">One microstructure, three representations</h2>
+    <p>Generative models need a way to write a microstructure down. I work with all three: images of grains, distributions of crystal orientations, and graphs of how grains connect.</p>
+  </div>
+  {{ threeviews() }}
+</section>
+
+<section class="wrap selected" aria-labelledby="sel-h">
+  <div class="section-head">
+    <h2 id="sel-h">Selected work</h2>
+    <a href="{{ root }}publications/">All {{ n_pubs }} publications</a>
+  </div>
+  <div class="pub-list">
+    {% for p in selected %}{{ citation(p, true) }}{% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}static/js/hero.js" defer></script>{% endblock %}

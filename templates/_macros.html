@@ -1,0 +1,34 @@
+{% macro citation(p, show_summary=false) %}
+<article class="pub" id="{{ p.id }}" data-type="{{ p.type }}">
+  <span class="pub-id">{{ p.id }}</span>
+  <div class="pub-body">
+    <h3 class="pub-title">{% if p.link %}<a href="{{ p.link }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+    <p class="pub-authors">{{ p.authors | authors }}</p>
+    <p class="pub-venue"><cite>{{ p.venue }}</cite>{% if p.details %}, {{ p.details }}{% endif %} ({{ p.year }}){% if p.status %}<span class="tag">{{ p.status }}</span>{% endif %}</p>
+    {% if show_summary and p.summary %}<p class="pub-summary">{{ p.summary }}</p>{% endif %}
+    <p class="pub-links">
+      {% if p.arxiv %}<a href="{{ p.arxiv }}">arXiv</a>{% endif %}
+      {% if p.doi %}<a href="https://doi.org/{{ p.doi }}">DOI {{ p.doi }}</a>{% endif %}
+      {% if p.url and not p.doi %}<a href="{{ p.url }}">Publisher page</a>{% endif %}
+      {% if p.code %}<a href="{{ p.code }}">Code</a>{% endif %}
+    </p>
+  </div>
+</article>
+{% endmacro %}
+
+{% macro grainmap() %}
+<figure class="grainmap" id="grainmap">
+  <div class="grainmap-stage">
+    <canvas class="grain-canvas" aria-label="A synthetic polycrystal: grains coloured by crystal orientation, grown in your browser" role="img"></canvas>
+    <output class="grain-readout" aria-live="polite"></output>
+  </div>
+  <figcaption>
+    <div class="ipf-key" aria-hidden="true">
+      <canvas width="72" height="64"></canvas>
+      <span class="k001">001</span><span class="k101">101</span><span class="k111">111</span>
+    </div>
+    <p><span class="fig">Figure.</span> A synthetic polycrystal grown in your browser by Johnson–Mehl nucleation and growth. Each grain gets a random orientation and is coloured by the inverse pole figure key, as in an EBSD map. Hover a grain to read its Euler angles.</p>
+    <button type="button" class="btn" data-action="resample">Grow a new sample</button>
+  </figcaption>
+</figure>
+{% endmacro %}

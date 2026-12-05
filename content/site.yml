@@ -1,0 +1,69 @@
+# Global profile and links. Edit freely; everything on the site reads from here.
+name: Gowtham Nimmal Haribabu
+short_name: Gowtham N. H.
+role: Postdoctoral researcher
+affiliation: Materials Science and Engineering, TU Delft
+location: Delft, the Netherlands
+url: https://www.gowthamnh.com
+description: >-
+  Gowtham Nimmal Haribabu is a postdoctoral researcher at TU Delft working on
+  generative machine learning for metallic microstructures, crystallographic
+  texture and process–structure–property linkages.
+
+# Short paragraph shown on the home page (Markdown allowed).
+about: |
+  I am a metallurgist working on machine-learning models of metallic
+  microstructures. At TU Delft I work with Dr. Sid Kumar in the MMC group,
+  building generative models for
+  microstructures and crystallographic texture that are conditioned on how the
+  material was processed.
+
+  Before Delft I completed my Ph.D. at the Materials Research Centre, Indian
+  Institute of Science, Bengaluru, working across biomechanics, additive
+  manufacturing and data-driven microstructure modelling.
+
+# Name variants to set in bold in author lists.
+me:
+  - N.H. Gowtham
+  - N. H. Gowtham
+
+email:
+  - g.nimmalharibabu@tudelft.nl
+  - nhgowtham@gmail.com
+
+links:
+  - label: Google Scholar
+    url: https://scholar.google.co.in/citations?user=MgA5yysAAAAJ&hl=en
+  - label: GitHub
+    url: https://github.com/nhgowtham
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/nhgowtham/
+  - label: ResearchGate
+    url: https://www.researchgate.net/profile/Gowtham-Nimmal-Haribabu
+  - label: X / Twitter
+    url: https://twitter.com/nhgowtham
+
+# Put your CV at static/cv.pdf. Set to "" to hide the download link.
+cv_pdf: static/cv.pdf
+
+# Optional portrait at static/img/portrait.jpg. Set to "" to hide.
+portrait: ""
+
+# Publication ids shown under "Selected work" on the home page.
+selected:
+  - P2
+  - P1
+  - J8
+  - J4
+
+nav:
+  - { label: Research, href: research/ }
+  - { label: Publications, href: publications/ }
+  - { label: Teaching, href: teaching/ }
+  - { label: Projects, href: projects/ }
+  - label: More
+    children:
+      - { label: Contributions, href: contributions/ }
+      - { label: Awards, href: awards/ }
+      - { label: News and events, href: news/ }
+      - { label: CV, href: cv/ }

@@ -1,0 +1,148 @@
+# Publications. Types: preprint | journal | chapter
+# Fields: id, type, year, authors, title, venue, details, status, doi, url, arxiv, summary
+# `summary` (optional) is shown under "Selected work" on the home page.
+
+- id: P2
+  type: preprint
+  year: 2026
+  authors: N.H. Gowtham, T. Ramgopal, D. Vetriveeran, S. Kumar
+  title: "TexFlow: learning crystallographic texture on SO(3) manifold via normalizing flows"
+  venue: arXiv
+  details: "2610.28363"
+  arxiv: https://arxiv.org/abs/2610.28363
+  areas: [genai]
+  summary: >-
+    A conditional normalizing flow that learns texture directly on the rotation
+    manifold, shown on EBSD data for Ti-6Al-4V and CPFEM texture evolution in
+    FCC copper.
+
+- id: P1
+  type: preprint
+  year: 2026
+  authors: T. Ramgopal, N.H. Gowtham, H. Farahani, C. Bos, S. Kumar
+  title: Data-efficient continuous conditional denoising diffusion model for microstructure generation
+  venue: arXiv
+  details: "2607.10429"
+  arxiv: https://arxiv.org/abs/2607.10429
+  areas: [genai]
+  summary: >-
+    A diffusion model that generates low-carbon steel microstructures across a
+    continuous range of Mn content, trained on a compact cellular-automaton
+    dataset.
+
+- id: J9
+  type: journal
+  year: 2026
+  status: Accepted
+  authors: Robin C. Laurence, Ranggi Sahmura Ramadhan, Sandra Cabeza, Arnold Paecklar, Thilo Pirling, Philipp Mayr, Ricardo Fernandez, Alec E. Davis, N. H. Gowtham, Zhe Cai, Philip J. Withers, Matthew J. Roy
+  title: Assessing the limits of the residual stress determination by diffraction in aluminium castings
+  venue: International Journal of Metalcasting
+  areas: [other]
+
+- id: J8
+  type: journal
+  year: 2025
+  authors: N.H. Gowtham, J T Jegadeesan, RVS Prasad, Bikramjit Basu
+  title: Machine learning analysis for melt pool geometry prediction of direct energy deposited SS316L single tracks
+  venue: Journal of Materials Science
+  details: "60, 1477–1503"
+  doi: 10.1007/s10853-024-10276-5
+  areas: [am]
+  summary: >-
+    Links DED process parameters to melt-pool width, depth and height;
+    Gaussian process regression gives the best predictions and uncertainty
+    when data is scarce.
+
+- id: J7
+  type: journal
+  year: 2024
+  authors: N.H. Gowtham, David Canelo-Yubero, Emad Maawad, Guilherme Abreu Faria, Peter Staron, Norbert Schell, Ranggi Sahmura Ramadhan, Sandra Cabeza, Arnold Paecklar, Thilo Pirling, Philip J. Withers, Matthew J. Roy
+  title: "Benchmark sample design for the validation of residual stress measurements by diffraction: insights and practicalities"
+  venue: Integrating Materials and Manufacturing Innovation
+  details: "13, 955–968"
+  doi: 10.1007/s40192-024-00385-z
+  areas: [other]
+
+- id: J6
+  type: journal
+  year: 2024
+  authors: Michael D White, N.H. Gowtham, J T Jegadeesan, Bikramjit Basu, Philip J Withers, Chris P Race
+  title: Exploring descriptors for titanium microstructure via digital fingerprints from variational autoencoders
+  venue: Computational Materials Science
+  details: "240, 112992"
+  doi: 10.1016/j.commatsci.2024.112992
+  areas: [genai]
+
+- id: J5
+  type: journal
+  year: 2024
+  authors: N.H. Gowtham, Bikramjit Basu
+  title: Implementing machine learning approaches for accelerated prediction of biomechanical response in acetabulum of a hip joint
+  venue: Journal of the Mechanical Behavior of Biomedical Materials
+  details: "153, 106495"
+  doi: 10.1016/j.jmbbm.2024.106495
+  areas: [mech]
+
+- id: J4
+  type: journal
+  year: 2023
+  authors: N.H. Gowtham, J T Jegadeesan, Chiranjib Bhattacharya, Bikramjit Basu
+  title: A deep adversarial approach for the generation of synthetic titanium alloy microstructures with limited training data
+  venue: Computational Materials Science
+  details: "230, 112512"
+  doi: 10.1016/j.commatsci.2023.112512
+  areas: [genai]
+  summary: >-
+    StyleGAN2-ADA produces statistically representative Ti-alloy
+    microstructures from small datasets, validated with morphometric
+    descriptors and two-point statistics.
+
+- id: J3
+  type: journal
+  year: 2023
+  authors: Srimanta Barui, Deepa Mishra, N.H. Gowtham, Bikramjit Basu
+  title: "No more ‘core-shell’ in binderjetting of bioceramics: novel solution and experimental validation in microstructure and mechanical properties"
+  venue: Journal of the European Ceramic Society
+  details: "43(3), 1178–1188"
+  doi: 10.1016/j.jeurceramsoc.2022.10.055
+  areas: [am]
+
+- id: J2
+  type: journal
+  year: 2022
+  authors: Bikramjit Basu, N.H. Gowtham, Yang Xiao, Surya R Kalidindi, Kam W Leong
+  title: "Biomaterialomics: data science-driven pathways to develop fourth-generation biomaterials"
+  venue: Acta Biomaterialia
+  details: "143, 1–25"
+  doi: 10.1016/j.actbio.2022.02.027
+  areas: [mech]
+
+- id: J1
+  type: journal
+  year: 2022
+  authors: Nihal Kottan, N.H. Gowtham, Bikramjit Basu
+  title: Development and validation of a finite element model of wear in UHMWPE liner using experimental data from hip simulator studies
+  venue: ASME Journal of Biomechanical Engineering
+  details: "144(3), 031001"
+  doi: 10.1115/1.4052373
+  areas: [mech]
+
+- id: B2
+  type: chapter
+  year: 2024
+  authors: Vidushi Sharma, N.H. Gowtham, Biswanath Kundu, Vamsi Krishna Balla, D.C. Sundaresh, Bikramjit Basu
+  title: "Unraveling translational research on ultra-high molecular weight polyethylene in total hip joint arthroplasty: a lab-to-industry-scale pilot study"
+  venue: Emerging Materials and Technologies for Bone Repair and Regeneration (CRC Press)
+  details: "1–26"
+  url: https://www.taylorfrancis.com/chapters/edit/10.1201/9781003307310-15/unraveling-translational-research-ultra-high-molecular-weight-polyethylene-total-hip-joint-arthroplasty-vidushi-sharma-gowtham-biswanath-kundu-vamsi-krishna-balla-sundaresh-bikramjit-basu
+  areas: [mech]
+
+- id: B1
+  type: chapter
+  year: 2023
+  authors: Rakesh Pemmada, N.H. Gowtham, Yiyun Xia, Bikramjit Basu, Vinoy Thomas
+  title: ML and AI approaches for design of tissue scaffolds
+  venue: Artificial Intelligence in Tissue and Organ Regeneration (Academic Press)
+  details: "29–56"
+  doi: 10.1016/B978-0-443-18498-7.00008-9
+  areas: [mech]

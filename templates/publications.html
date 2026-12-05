@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_macros.html" import citation %}
+{% block main %}
+<header class="page-head-band">
+<canvas class="page-art" data-art="cubes" aria-hidden="true"></canvas>
+<div class="wrap page-head">
+  <h1>Publications</h1>
+  <p class="lede">{{ total }} papers and chapters. Full and up-to-date list on <a href="{{ site.links[0].url }}">Google Scholar</a>.</p>
+  <div class="filters" role="group" aria-label="Filter by type">
+    <button type="button" class="chip" aria-pressed="true" data-filter="all">All <span>{{ total }}</span></button>
+    {% for t, label in type_labels.items() %}{% if counts[t] %}
+    <button type="button" class="chip" aria-pressed="false" data-filter="{{ t }}">{{ label }} <span>{{ counts[t] }}</span></button>
+    {% endif %}{% endfor %}
+  </div>
+</div>
+</header>
+
+<div class="wrap pubs-by-year">
+  {% for y, items in pubs_by_year %}
+  <section class="year-group" aria-labelledby="y{{ y }}">
+    <h2 class="year" id="y{{ y }}">{{ y }}</h2>
+    <div class="pub-list">{% for p in items %}{{ citation(p) }}{% endfor %}</div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(() => {
+  const chips = document.querySelectorAll('.chip');
+  chips.forEach(c => c.addEventListener('click', () => {
+    const f = c.dataset.filter;
+    chips.forEach(x => x.setAttribute('aria-pressed', x === c));
+    document.querySelectorAll('.pub').forEach(p => { p.hidden = f !== 'all' && p.dataset.type !== f; });
+    document.querySelectorAll('.year-group').forEach(g => { g.hidden = !g.querySelector('.pub:not([hidden])'); });
+  }));
+})();
+</script>
+{% endblock %}

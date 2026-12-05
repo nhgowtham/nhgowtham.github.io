@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import citation, grainmap %}
+{% block main %}
+<header class="page-head-band">
+<canvas class="page-art" data-art="graph" aria-hidden="true"></canvas>
+<div class="wrap page-head">
+  <h1>Research</h1>
+  <p class="lede">I work where materials science meets machine learning: probabilistic models that connect how a metal is processed to the microstructure it ends up with, and what that microstructure can do.</p>
+  <nav class="toc" aria-label="Research areas">
+    <ul>{% for r in research %}<li><a href="#{{ r.key }}">{{ r.title }}</a></li>{% endfor %}</ul>
+  </nav>
+</div>
+</header>
+
+<div class="wrap figure-band">{{ grainmap() }}</div>
+
+{% for r in research %}
+<section class="wrap area" id="{{ r.key }}" aria-labelledby="{{ r.key }}-h">
+  <div class="area-head">
+    <h2 id="{{ r.key }}-h">{{ r.title }}</h2>
+    <p class="area-lede">{{ r.lede }}</p>
+  </div>
+  <div class="area-body">
+    <div class="prose">{{ r.body }}</div>
+    {% if r.pubs %}
+    <div class="area-pubs">
+      <h3>Related papers</h3>
+      <div class="pub-list compact">{% for p in r.pubs %}{{ citation(p) }}{% endfor %}</div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}
+{% block scripts %}<script src="{{ root }}static/js/grains.js" defer></script>{% endblock %}

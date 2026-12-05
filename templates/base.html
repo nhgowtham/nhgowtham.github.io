@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="canonical" href="{{ site.url | trim('/') }}/{{ path }}">
+  <meta property="og:title" content="{% if title %}{{ title }} | {% endif %}{{ site.name }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.url | trim('/') }}/{{ path }}">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    /* Set the theme before first paint: saved choice, else the system setting. */
+    (() => {
+      let t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="icon" href="{{ root }}static/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ root }}static/css/style.css">
+  {% if page == 'home' %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"{{ site.name }}","jobTitle":"{{ site.role }}","affiliation":{"@type":"Organization","name":"TU Delft"},"url":"{{ site.url }}","sameAs":[{% for l in site.links %}"{{ l.url }}"{% if not loop.last %},{% endif %}{% endfor %}]}
+  </script>
+  {% endif %}
+</head>
+<body class="page-{{ page }}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="{{ root or './' }}">{{ site.name }}</a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          {% for item in site.nav %}
+          {% if item.children %}
+          {% set here = path in item.children | map(attribute='href') | list %}
+          <li>
+            <details class="nav-more">
+              <summary{% if here %} aria-current="page"{% endif %}>{{ item.label }}</summary>
+              <ul>
+                {% for c in item.children %}
+                <li><a href="{{ root }}{{ c.href }}"{% if path == c.href %} aria-current="page"{% endif %}>{{ c.label }}</a></li>
+                {% endfor %}
+              </ul>
+            </details>
+          </li>
+          {% else %}
+          <li><a href="{{ root }}{{ item.href }}"{% if path == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+          {% endif %}
+          {% endfor %}
+          <li>
+            <button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch theme">
+              <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block main %}{% endblock %}
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap colophon-inner">
+      <p>{{ site.name }}, {{ site.affiliation }}.<br>
+        <a href="mailto:{{ site.email[0] }}">{{ site.email[0] }}</a></p>
+      <ul class="plain-links">
+        {% for l in site.links %}<li><a href="{{ l.url }}" rel="me">{{ l.label }}</a></li>{% endfor %}
+      </ul>
+      <p class="fine">Last updated {{ built }}. Built from plain text and published with GitHub Pages.</p>
+    </div>
+  </footer>
+  <script src="{{ root }}static/js/site.js" defer></script>
+  <script src="{{ root }}static/js/micro.js" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

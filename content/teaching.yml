@@ -1,0 +1,17 @@
+- institution: TU Delft, Faculty of Mechanical Engineering (3mE), Materials Science and Engineering
+  place: Delft, the Netherlands
+  courses:
+    - { name: Materialkunde Practicum, role: Lab instructor, period: Apr–Jul 2026 }
+    - { name: Machine Learning for Materials Design, role: Co-instructor and guest lecturer, period: Feb–Apr 2026 }
+    - { name: Materialkunde, role: Lab instructor, period: Apr–Jul 2025 }
+    - { name: Computational Materials Science, role: Co-instructor and guest lecturer, period: Feb–Apr 2025 }
+    - { name: Machine Learning for Materials Design, role: Co-instructor and guest lecturer, period: Feb–Apr 2025 }
+
+- institution: National Institute of Technology, Tadepalligudem, Metallurgical and Materials Engineering
+  place: Andhra Pradesh, India
+  note: Lecturer, Jul 2017 – May 2018. Undergraduate courses taught across the year.
+  courses:
+    - { name: Powder Metallurgy, role: Lecturer, period: 2017–18 }
+    - { name: Introduction to Materials Engineering, role: Lecturer, period: 2017–18 }
+    - { name: Computational Applications in Materials Engineering, role: Lecturer, period: 2017–18 }
+    - { name: Manufacturing Technology, role: Lecturer, period: 2017–18 }

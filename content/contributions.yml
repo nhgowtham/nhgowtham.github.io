@@ -1,0 +1,19 @@
+# Newest first. date is YYYY-MM. `note` is optional (e.g. a prize).
+oral:
+  - { date: 2026-10, title: Invited seminar, venue: "LMS, École Polytechnique", place: "Paris, France", invited: true }
+  - { date: 2026-07, title: Contributed talk, venue: WCCM-ECCOMAS, place: "Munich, Germany" }
+  - { date: 2026-04, title: Contributed talk, venue: Texture and Anisotropy Symposium, place: "TU Delft, the Netherlands" }
+  - { date: 2025-11, title: Contributed talk, venue: 25th GAMM Seminar on Microstructures, place: "Dortmund, Germany" }
+  - { date: 2025-10, title: Invited talk, venue: "MEMS Department, IIT Indore", place: India, invited: true }
+  - { date: 2025-07, title: Contributed talk, venue: 12th European Solid Mechanics Conference (ESMC), place: "Lyon, France" }
+  - { date: 2024-12, title: Invited talk, venue: European Materials Research Society Spring Meeting, place: "Strasbourg, France", invited: true }
+  - { date: 2022-10, title: Contributed talk, venue: 3rd International Conference on Advances in Materials and Processing, place: "Roorkee, India" }
+  - { date: 2021-11, title: Contributed talk, venue: 43rd Annual Meeting of the Japanese Society for Biomaterials, place: Online }
+
+poster:
+  - { date: 2026-07, venue: "Materials Technology Day, MSE, TU Delft", place: "Delft, the Netherlands", note: Best poster award }
+  - { date: 2026-04, venue: "Annual DCSE Conference, TU Delft", place: "Delft, the Netherlands", note: Best poster award }
+  - { date: 2025-07, venue: "Materials Technology Day, MSE, TU Delft", place: "Delft, the Netherlands" }
+  - { date: 2024-03, venue: "Ceramics for Frontier Sectors: Emerging Advances and Prospects, IIT Roorkee", place: India, note: Best poster award }
+  - { date: 2023-11, venue: Artificial Intelligence in Materials Science and Engineering, place: "Saarbrücken, Germany" }
+  - { date: 2022-12, venue: "BIO-Remedi 2022, IIT Guwahati", place: India }

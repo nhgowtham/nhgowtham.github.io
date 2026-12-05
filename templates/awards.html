@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head-band">
+<canvas class="page-art" data-art="cubes" aria-hidden="true"></canvas>
+<div class="wrap page-head">
+  <h1>Awards</h1>
+  <p class="lede">Awards, prizes and fellowships.</p>
+</div>
+</header>
+<section class="wrap award-list" aria-label="Awards">
+  {% for a in cv.awards %}
+  <article class="award">
+    <p class="award-year">{{ a.year }}</p>
+    <div>
+      <h2>{{ a.title }}</h2>
+      <p>{{ a.org }}</p>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

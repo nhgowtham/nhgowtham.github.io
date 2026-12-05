@@ -1,0 +1,74 @@
+# TODO: the periods below are estimates from publication dates; please correct.
+# Projects. `links` is a list of {label, url}. `status`: ongoing | completed.
+# Add funded grants under `grants` (shown in their own section when non-empty).
+
+projects:
+  - title: TexFlow
+    period: 2025 – present
+    status: ongoing
+    where: TU Delft
+    summary: >-
+      Normalizing flows that learn crystallographic texture directly on the
+      rotation manifold SO(3), conditioned on processing or deformation history.
+    tags: [normalizing flows, SO(3), EBSD, CPFEM]
+    links:
+      - { label: arXiv, url: "https://arxiv.org/abs/2610.28363" }
+
+  - title: Continuous conditional diffusion for steel microstructures
+    period: 2025 – present
+    status: ongoing
+    where: TU Delft
+    summary: >-
+      Data-efficient diffusion models that generate low-carbon steel
+      microstructures across a continuous range of composition.
+    tags: [diffusion models, steel, cellular automata]
+    links:
+      - { label: arXiv, url: "https://arxiv.org/abs/2607.10429" }
+
+  - title: Generative models for titanium microstructures
+    period: 2021 – 2024
+    status: completed
+    where: IISc Bengaluru and the University of Manchester
+    summary: >-
+      GANs and variational autoencoders that synthesise and fingerprint
+      Ti-6Al-4V microstructures from small datasets.
+    tags: [StyleGAN2-ADA, VAE, Ti-6Al-4V]
+    links:
+      - { label: GAN paper, url: "https://doi.org/10.1016/j.commatsci.2023.112512" }
+      - { label: VAE paper, url: "https://doi.org/10.1016/j.commatsci.2024.112992" }
+
+  - title: Machine-learning surrogates for hip implants
+    period: 2019 – 2024
+    status: completed
+    where: IISc Bengaluru
+    summary: >-
+      Surrogates trained on over 10,000 finite-element simulations that predict
+      bone strain around acetabular implants in seconds.
+    tags: [finite elements, surrogate models, biomechanics]
+    links:
+      - { label: Paper, url: "https://doi.org/10.1016/j.jmbbm.2024.106495" }
+
+  - title: Melt-pool prediction for directed energy deposition
+    period: 2021 – 2025
+    status: completed
+    where: IISc Bengaluru
+    summary: >-
+      Process maps from laser power, scan speed and feed rate to melt-pool
+      geometry in DED of SS316L, with uncertainty from Gaussian processes.
+    tags: [additive manufacturing, Gaussian processes]
+    links:
+      - { label: Paper, url: "https://doi.org/10.1007/s10853-024-10276-5" }
+
+  - title: Benchmarks for residual stress by diffraction
+    period: 2022 – 2026
+    status: completed
+    where: Collaboration led by the University of Manchester
+    summary: >-
+      Benchmark sample design and the limits of diffraction-based residual
+      stress measurement, including aluminium castings.
+    tags: [neutron and X-ray diffraction, residual stress]
+    links:
+      - { label: Paper, url: "https://doi.org/10.1007/s40192-024-00385-z" }
+
+grants: []
+#  - { title: "Grant name", funder: "NWO", role: "Co-applicant", period: "2027 – 2029", amount: "" }

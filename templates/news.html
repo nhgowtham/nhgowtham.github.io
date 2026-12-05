@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head-band">
+<canvas class="page-art" data-art="grains" aria-hidden="true"></canvas>
+<div class="wrap page-head">
+  <h1>News and events</h1>
+  <p class="lede">Papers, talks, prizes and moves.</p>
+</div>
+</header>
+<div class="wrap news-years">
+  {% for y, items in news_by_year %}
+  <section class="year-group" aria-labelledby="ny{{ y }}">
+    <h2 class="year" id="ny{{ y }}">{{ y }}</h2>
+    <ol class="dated">
+      {% for n in items %}
+      <li><time datetime="{{ n.date_obj.isoformat() }}">{{ n.date_obj | daymonth }}</time><span>{{ n.text | mdi }}</span></li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

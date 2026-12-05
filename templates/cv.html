@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head-band">
+<canvas class="page-art" data-art="lattice" aria-hidden="true"></canvas>
+<div class="wrap page-head">
+  <h1>Curriculum vitae</h1>
+  <p class="lede">A short version.{% if site.cv_pdf %} The full CV is <a href="{{ root }}{{ site.cv_pdf }}">available as a PDF</a>.{% endif %}</p>
+</div>
+</header>
+{% for key, label in [('positions', 'Positions'), ('education', 'Education')] %}
+<section class="wrap cv-block" aria-labelledby="cv-{{ key }}">
+  <h2 id="cv-{{ key }}">{{ label }}</h2>
+  <ol class="dated wide">
+    {% for e in cv[key] %}
+    <li><time>{{ e.period }}</time><span><strong>{{ e.title }}</strong><br>{{ e.org }}{% if e.detail %}<br><span class="muted">{{ e.detail }}</span>{% endif %}</span></li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}
+<section class="wrap cv-block" aria-labelledby="cv-more">
+  <h2 id="cv-more">Also</h2>
+  <ul class="cv-links">
+    <li><a href="{{ root }}publications/">Publications</a> <span class="muted">{{ n_pubs }} papers and chapters</span></li>
+    <li><a href="{{ root }}contributions/">Contributions</a> <span class="muted">{{ n_talks }} talks and {{ n_posters }} posters</span></li>
+    <li><a href="{{ root }}teaching/">Teaching</a> <span class="muted">TU Delft and NIT Tadepalligudem</span></li>
+    <li><a href="{{ root }}awards/">Awards</a> <span class="muted">{{ cv.awards | length }} awards and fellowships</span></li>
+  </ul>
+</section>
+{% if site.cv_pdf %}
+<section class="wrap cv-pdf" aria-label="CV preview">
+  <object data="{{ root }}{{ site.cv_pdf }}" type="application/pdf" aria-label="CV preview">
+    <p>Your browser can't show the PDF here. <a href="{{ root }}{{ site.cv_pdf }}">Download the CV</a>.</p>
+  </object>
+</section>
+{% endif %}
+{% endblock %}
