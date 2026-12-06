@@ -1,3 +1,4 @@
+# Newest first.
 - institution: TU Delft, Faculty of Mechanical Engineering (3mE), Materials Science and Engineering
   place: Delft, the Netherlands
   courses:
@@ -7,6 +8,13 @@
     - { name: Computational Materials Science, role: Co-instructor and guest lecturer, period: Feb–Apr 2025 }
     - { name: Machine Learning for Materials Design, role: Co-instructor and guest lecturer, period: Feb–Apr 2025 }
 
+- institution: NPTEL online certification courses
+  place: India
+  note: Teaching assistant for nationwide online courses.
+  courses:
+    - { name: Friction and Wear of Materials, role: Teaching assistant (IIT Roorkee course), period: Jan–Apr 2020 }
+    - { name: Biomaterials for Bone Tissue Engineering Applications, role: Teaching assistant (IISc Bengaluru course), period: Jul–Sep 2019 }
+
 - institution: National Institute of Technology, Tadepalligudem, Metallurgical and Materials Engineering
   place: Andhra Pradesh, India
   note: Lecturer, Jul 2017 – May 2018. Undergraduate courses taught across the year.
@@ -15,3 +23,9 @@
     - { name: Introduction to Materials Engineering, role: Lecturer, period: 2017–18 }
     - { name: Computational Applications in Materials Engineering, role: Lecturer, period: 2017–18 }
     - { name: Manufacturing Technology, role: Lecturer, period: 2017–18 }
+
+- institution: Indian Institute of Technology Kharagpur
+  place: Kharagpur, India
+  courses:
+    - { name: Metallurgical Kinetics, role: Teaching assistant, period: Jan–Apr 2017 }
+    - { name: Computer Programming, role: Teaching assistant, period: Jul–Nov 2016 }

@@ -53,8 +53,12 @@ portrait: ""
 selected:
   - P2
   - P1
-  - J8
+  - J2
   - J4
+
+# Optional home-page sections. Set to true to show them again.
+show_across_scales: false      # "Across scales: from the rolling mill to the atom"
+show_three_views: true         # "One microstructure, three representations"
 
 nav:
   - { label: Research, href: research/ }

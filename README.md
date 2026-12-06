@@ -35,7 +35,10 @@ Common edits:
 - **CV PDF:** drop it at `static/cv.pdf`.
 - **Portrait:** not used by default; the visuals are the atom lattice (home)
   and the grain map (research page).
-- **Add a project or grant:** `content/projects.yml`.
+- **Add a project or grant:** `content/projects.yml` (`grants` and `projects` lists).
+- **Hide or show home-page sections:** in `content/site.yml`, set
+  `show_across_scales` or `show_three_views` to `true` or `false`. The sections
+  stay in the code either way.
 
 ## Interactive bits
 

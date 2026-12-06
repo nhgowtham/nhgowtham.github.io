@@ -33,6 +33,7 @@
   </div>
 </section>
 
+{% if site.show_across_scales %}
 <section class="wrap band" aria-labelledby="ms-h">
   <div class="band-head">
     <h2 id="ms-h">Across scales</h2>
@@ -40,6 +41,7 @@
   </div>
   {{ multiscale() }}
 </section>
+{% endif %}
 
 <div class="wrap home-grid">
   <section class="about prose" aria-labelledby="about-h">
@@ -66,6 +68,7 @@
   </section>
 </div>
 
+{% if site.show_three_views %}
 <section class="wrap band" aria-labelledby="tv-h">
   <div class="band-head">
     <h2 id="tv-h">One microstructure, three representations</h2>
@@ -73,6 +76,7 @@
   </div>
   {{ threeviews() }}
 </section>
+{% endif %}
 
 <section class="wrap selected" aria-labelledby="sel-h">
   <div class="section-head">

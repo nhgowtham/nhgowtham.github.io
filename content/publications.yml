@@ -117,6 +117,9 @@
   details: "143, 1–25"
   doi: 10.1016/j.actbio.2022.02.027
   areas: [mech]
+  summary: >-
+    A roadmap for biomaterialomics: bringing data science, machine learning
+    and materials informatics into the design of fourth-generation biomaterials.
 
 - id: J1
   type: journal

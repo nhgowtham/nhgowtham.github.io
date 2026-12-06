@@ -4,33 +4,44 @@
 <canvas class="page-art" data-art="grains" aria-hidden="true"></canvas>
 <div class="wrap page-head">
   <h1>Projects</h1>
-  <p class="lede">What I have worked on, newest first. Papers and code are linked where available.</p>
+  {% if projects.overview %}<p class="lede">{{ projects.overview }}</p>{% endif %}
 </div>
 </header>
 
-<section class="wrap project-list" aria-label="Projects">
+{% if projects.grants %}
+<section class="wrap grant-list" aria-labelledby="grants-h">
+  <h2 id="grants-h" class="list-title">Research grants</h2>
+  {% for g in projects.grants %}
+  <article class="grant">
+    <div class="grant-side">
+      <p class="grant-funder">{{ g.funder }}</p>
+      {% if g.amount %}<p class="grant-amount">{{ g.amount }}</p>{% endif %}
+    </div>
+    <div>
+      <h3>{{ g.title }}</h3>
+      <p class="grant-meta">{{ g.role }}{% if g.team %}. {{ g.team }}{% endif %}{% if g.period %}. {{ g.period }}{% endif %}</p>
+      {% if g.note %}<p class="grant-note">{{ g.note }}</p>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if projects.projects %}
+<section class="wrap project-list" aria-labelledby="proj-h">
+  <h2 id="proj-h" class="list-title">Other projects</h2>
   {% for p in projects.projects %}
   <article class="project">
     <p class="project-when">{{ p.period }}{% if p.status == 'ongoing' %}<span class="tag tag-live">Ongoing</span>{% endif %}</p>
     <div>
-      <h2>{{ p.title }}</h2>
-      <p class="project-where">{{ p.where }}</p>
+      <h3>{{ p.title }}</h3>
+      {% if p.where %}<p class="project-where">{{ p.where }}</p>{% endif %}
       <p>{{ p.summary }}</p>
       {% if p.tags %}<ul class="tags">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
       {% if p.links %}<p class="pub-links">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>{% endif %}
     </div>
   </article>
   {% endfor %}
-</section>
-
-{% if projects.grants %}
-<section class="wrap cv-block" aria-labelledby="grants-h">
-  <h2 id="grants-h">Research grants</h2>
-  <ol class="dated wide">
-    {% for g in projects.grants %}
-    <li><time>{{ g.period }}</time><span><strong>{{ g.title }}</strong><br>{{ g.funder }}{% if g.role %}, {{ g.role }}{% endif %}{% if g.amount %} ({{ g.amount }}){% endif %}</span></li>
-    {% endfor %}
-  </ol>
 </section>
 {% endif %}
 {% endblock %}

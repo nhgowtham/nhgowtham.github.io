@@ -499,3 +499,20 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 .area-figure a:hover img { border-color: var(--ink-soft); }
 .area-figure figcaption { margin-top: .5rem; font-size: .85rem; line-height: 1.45; color: var(--muted); max-width: var(--measure); }
 @media (max-width: 40rem) { .area-figures.many { grid-template-columns: 1fr; } }
+
+/* Projects page: research grants */
+.grant-list { padding-bottom: 4rem; }
+.list-title { font-size: var(--s1); margin-bottom: .9rem; }
+.grant {
+  display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--gap);
+  border-top: 1px solid var(--rule); padding-block: 1.6rem;
+}
+.grant:first-of-type { border-top-color: var(--ink); }
+.grant-side p { margin: 0; }
+.grant-funder { font: 600 .9rem/1.4 var(--sans); color: var(--ink); }
+.grant-amount { margin-top: .35rem !important; font: 500 .85rem/1.4 var(--sans); color: var(--link); font-variant-numeric: tabular-nums; }
+.grant h3 { font-size: var(--s1); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; max-width: 44rem; }
+.grant-meta { margin: .5rem 0 0; color: var(--ink-soft); font-size: .95rem; }
+.grant-note { margin: .35rem 0 0; color: var(--muted); font-size: .9rem; }
+.project h3 { font-size: var(--s1); letter-spacing: -0.01em; }
+@media (max-width: 52rem) { .grant { grid-template-columns: 1fr; gap: .4rem; } }
